@@ -344,7 +344,7 @@
       const refresh=el("button","btn secondary","Perbarui Monitoring");refresh.onclick=load;panel.append(refresh);
       const status=el("p","sub","Memuat data…");panel.append(status);work.append(panel);
       const metrics=el("div","grid");work.append(metrics);
-      const mapCard=el("div","card");mapCard.append(el("h3","","Peta Progres Pendataan RW"));
+      const mapCard=el("div","card");const mapBrand=el("div","");mapBrand.style.cssText="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px";const mapLogo=el("img","");mapLogo.src="assets/balai-gadang-logo.svg?v=1";mapLogo.alt="Balai Gadang — The Green Gateway of Padang";mapLogo.style.cssText="width:min(100%,320px);height:auto;max-height:76px;object-fit:contain;object-position:left center";mapBrand.append(mapLogo);mapBrand.append(el("h3","","Peta Progres Pendataan RW"));mapCard.append(mapBrand);
       mapCard.append(el("p","sub","Peta skematik 14 RW untuk memantau progres pendataan, bukan batas/poligon administratif. Posisi kotak tidak menunjukkan lokasi geografis. Peta geografis akurat memerlukan koordinat atau shapefile resmi tiap RW."));
       mapCard.append(el("div","sub","Hijau: ada usulan · Kuning: menunggu verifikasi · Biru: sudah diverifikasi/terbit · Abu-abu: belum ada usulan tercatat"));
       const grid=el("div","");grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px";
