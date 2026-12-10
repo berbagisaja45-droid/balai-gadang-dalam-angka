@@ -56,7 +56,7 @@
         const target = document.getElementById(id);
         const heading = target?.querySelector("h1,h2,h3,h4");
         const title = (a.textContent || heading?.textContent || id).trim();
-        const excerpt = (target?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240);
+        const excerpt = (target?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 240);
         return { id, title, excerpt, haystack: (title + " " + excerpt + " " + id).toLocaleLowerCase("id-ID") };
       });
     }
