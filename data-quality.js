@@ -9,7 +9,7 @@
   ];
   const NUMERIC = new Set(VIEWS.flatMap(v=>v.fields).filter(f=>f!=="tahun"));
   const css = document.createElement("style");
-  css.textContent = \`
+  css.textContent = `
     .bg-quality{margin:16px 0 26px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
     .bg-quality-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
     .bg-quality-title{font:800 18px Manrope,sans-serif;margin:0}
@@ -24,7 +24,7 @@
     .bg-quality-pill.pass{background:#e8f5ed;color:#237447}.bg-quality-pill.warn{background:#fff5df;color:#88631d}.bg-quality-pill.fail{background:#fdeceb;color:#a33b32}
     .bg-quality-note{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 0 0}
     @media(max-width:700px){.bg-quality-summary{grid-template-columns:1fr 1fr}.bg-quality-row{flex-direction:column}}
-  \`;
+  `;
   document.head.append(css);
 
   const el = (tag, cls, value) => {
