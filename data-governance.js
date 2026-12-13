@@ -24,7 +24,7 @@
   ];
 
   const css=document.createElement("style");
-  css.textContent=\`
+  css.textContent=`
     .bg-governance{margin:16px 0 26px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
     .bg-gov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
     .bg-gov-title{font:800 18px Manrope,sans-serif;margin:0}
@@ -49,7 +49,7 @@
     .bg-gov-field code{display:block;font-size:10px;color:#246b4b;overflow-wrap:anywhere}
     .bg-gov-note{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 0 0}
     @media(max-width:700px){.bg-gov-list{grid-template-columns:1fr}.bg-gov-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.bg-gov-stats{grid-template-columns:1fr 1fr}}
-  \`;
+  `;
   document.head.append(css);
 
   const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
