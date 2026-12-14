@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "bps-padang-koto-tangah-population-by-subdistrict-2022-2023",
+  "title": "Jumlah Penduduk Menurut Kelurahan di Kecamatan Koto Tangah",
+  "geographic_scope": {
+    "province": "Sumatera Barat",
+    "city": "Kota Padang",
+    "district": "Koto Tangah",
+    "subdistrict": "Balai Gadang",
+    "village_code": "13.71.11.1001"
+  },
+  "indicator": {
+    "name": "Jumlah penduduk",
+    "unit": "jiwa",
+    "definition": "Jumlah penduduk Balai Gadang sebagaimana disajikan pada Tabel 3.1 publikasi BPS."
+  },
+  "observations": [
+    {
+      "year": 2022,
+      "population": 19349
+    },
+    {
+      "year": 2023,
+      "population": 19984
+    }
+  ],
+  "source": {
+    "publisher": "Badan Pusat Statistik Kota Padang",
+    "publication": "Kecamatan Koto Tangah Dalam Angka 2024",
+    "table": "Tabel 3.1",
+    "page": 28,
+    "underlying_source": "Dinas Kependudukan dan Pencatatan Sipil Kota Padang",
+    "publication_url": "https://padangkota.bps.go.id/id/publication/2024/09/26/2c3f283e436eda26cf2fb307/kecamatan-koto-tangah-dalam-angka-2024.html",
+    "reference_period": "2022–2023",
+    "retrieved_at": "2026-12-14",
+    "verification_status": "terekstrak dari tabel publikasi BPS; belum dibandingkan dengan pembaruan Dukcapil terbaru"
+  },
+  "notes": [
+    "Angka 2022 dan 2023 merupakan data historis yang ditampilkan BPS.",
+    "Jangan disamakan dengan angka tahun 2024–2026 atau angka estimasi.",
+    "Tidak mengubah tabel Supabase maupun indikator kependudukan lain."
+  ]
+}
