@@ -67,8 +67,8 @@
     "Angka 2020–2022 berasal dari publikasi resmi Dukcapil dan/atau tabel BPS yang menggunakan sumber administrasi kependudukan; bukan satu seri survei yang homogen.",
     "Angka 2023 berasal dari Tabel 3.1 Kecamatan Koto Tangah Dalam Angka 2024.",
     "Jangan menganggap nilai sebagai estimasi penduduk pertengahan tahun; perhatikan tanggal dan basis referensi setiap sumber.",
-    "Belum ditemukan tabel kelurahan resmi yang dapat diverifikasi untuk tahun 2024–2026 pada penelusuran ini. Angka kecamatan tidak dipakai sebagai pengganti angka Balai Gadang.",
-    "Data disimpan terpisah dari Supabase; tidak menimpa tabel atau view yang sudah ada."
+    "Data disimpan terpisah dari Supabase; tidak menimpa tabel atau view yang sudah ada.",
+    "Ada petunjuk sekunder untuk 2024 (18.841 jiwa; 5.209 KK) dari dokumen akademik yang mengutip monografi kelurahan. Petunjuk ini disimpan pada research_leads dan sengaja tidak digabung ke seri observations sebelum diverifikasi terhadap sumber primer karena tidak konsisten dengan seri 2020–2023."
   ],
   "sources": [
     {
@@ -113,6 +113,33 @@
       "source_data": "Dinas Kependudukan dan Pencatatan Sipil Kota Padang",
       "url": "https://padangkota.bps.go.id/id/publication/2024/09/26/2c3f283e436eda26cf2fb307/kecamatan-koto-tangah-dalam-angka-2024.html",
       "status": "angka 2023 terekstrak langsung dari tabel BPS"
+    }
+  ],
+  "research_leads": [
+    {
+      "year": 2024,
+      "claimed_reference_date": "Desember 2024",
+      "claimed_population": 18841,
+      "claimed_sex": {
+        "male": 8954,
+        "female": 9887
+      },
+      "claimed_households": 5209,
+      "claimed_rw_count": 14,
+      "claimed_rw_highest_population": {
+        "rw": "IX",
+        "population": 2810
+      },
+      "claimed_rw_lowest_population": {
+        "rw": "XIII",
+        "population": 597
+      },
+      "source_type": "dokumen akademik sekunder yang memuat uraian monografi kelurahan",
+      "source_title": "BAB III Monografi Kota Padang dan Kelurahan, repository UIN Imam Bonjol",
+      "source_url": "https://repository.uinib.ac.id/24907/3/Ikhsan%20Nur%20Hidayat%202113030022%20BAB%20III.pdf",
+      "verification_status": "lead_unverified_not_in_series",
+      "audit_warning": "Tidak dimasukkan ke observations karena belum dicocokkan dengan tabel primer Dukcapil. Angka 18.841 lebih rendah daripada angka 19.984 pada 2023 dalam seri dashboard; perbedaan besar ini perlu rekonsiliasi basis data, tanggal referensi, atau kemungkinan kesalahan transkripsi sebelum dipakai.",
+      "next_action": "Periksa Profil Kependudukan Kota Padang 2024/2025/2026 dan konfirmasi langsung kepada Dukcapil Kota Padang."
     }
   ]
 }
