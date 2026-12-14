@@ -62,11 +62,16 @@
     });
     table.append(tbody);tableWrap.append(table);host.append(tableWrap);
 
-    const source=document.createElement("p");source.className="sub";source.style.lineHeight="1.7";
-    source.textContent="Sumber: BPS Kota Padang, Kecamatan Koto Tangah Dalam Angka 2024, Tabel 3.1, hlm. 28. Sumber data tabel: Dinas Kependudukan dan Pencatatan Sipil Kota Padang. Status: "+data.source.verification_status+".";
-    host.append(source);
-    const link=document.createElement("a");link.href=data.source.publication_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Buka publikasi resmi BPS ↗";link.style.cssText="font-size:12px;font-weight:700;color:#176b50";
-    host.append(link);
+    const sourceHeading=document.createElement("h4");sourceHeading.textContent="Sumber dan jejak data";sourceHeading.style.margin="16px 0 6px";host.append(sourceHeading);
+    (data.sources||[]).forEach(item=>{
+      const p=document.createElement("p");p.className="sub";p.style.lineHeight="1.65";
+      p.textContent=item.publisher+" — "+item.publication+"; "+item.table+(item.page?", hlm. "+item.page:"")+". Referensi: "+item.reference_period+". "+item.status+".";
+      const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Buka sumber "+item.publication+" ↗";a.style.cssText="display:inline-block;margin:0 0 8px;font-size:11px;font-weight:700;color:#176b50";
+      host.append(p,a);
+    });
+    const note=document.createElement("p");note.className="note";note.style.marginTop="10px";
+    note.textContent=(data.notes||[]).join(" ");
+    host.append(note);
   }
 
   async function init(){
