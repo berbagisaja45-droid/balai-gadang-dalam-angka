@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "dataset_id": "bps-padang-koto-tangah-population-by-subdistrict-2022-2023",
-  "title": "Jumlah Penduduk Menurut Kelurahan di Kecamatan Koto Tangah",
+  "dataset_id": "padang-balai-gadang-population-historical-2020-2023",
+  "title": "Jumlah Penduduk Kelurahan Balai Gadang — seri historis sumber resmi",
   "geographic_scope": {
     "province": "Sumatera Barat",
     "city": "Kota Padang",
@@ -12,16 +12,44 @@
   "indicator": {
     "name": "Jumlah penduduk",
     "unit": "jiwa",
-    "definition": "Jumlah penduduk Balai Gadang sebagaimana disajikan pada Tabel 3.1 publikasi BPS."
+    "definition": "Jumlah penduduk terdaftar/tercatat pada sumber administrasi kependudukan dan disajikan dalam publikasi resmi. Angka antar-sumber dapat berbeda karena basis dan tanggal referensi."
   },
   "observations": [
     {
+      "year": 2020,
+      "population": 18255,
+      "source_id": "dukcapil-profile-2021",
+      "reference_date": "31 Desember 2020",
+      "sex": {
+        "male": 9193,
+        "female": 9062
+      }
+    },
+    {
+      "year": 2021,
+      "population": 18609,
+      "source_id": "dukcapil-profile-2022",
+      "reference_date": "Data Konsolidasi Bersih Semester II 2021",
+      "sex": {
+        "male": 9361,
+        "female": 9248
+      }
+    },
+    {
       "year": 2022,
-      "population": 19349
+      "population": 19349,
+      "source_id": "bps-koto-tangah-2023",
+      "reference_date": "Data Konsolidasi Bersih Semester II 2022",
+      "sex": {
+        "male": 9713,
+        "female": 9636
+      }
     },
     {
       "year": 2023,
-      "population": 19984
+      "population": 19984,
+      "source_id": "bps-koto-tangah-2024",
+      "reference_date": "Publikasi 2024, tahun data 2023"
     }
   ],
   "source": {
@@ -36,8 +64,55 @@
     "verification_status": "terekstrak dari tabel publikasi BPS; belum dibandingkan dengan pembaruan Dukcapil terbaru"
   },
   "notes": [
-    "Angka 2022 dan 2023 merupakan data historis yang ditampilkan BPS.",
-    "Jangan disamakan dengan angka tahun 2024–2026 atau angka estimasi.",
-    "Tidak mengubah tabel Supabase maupun indikator kependudukan lain."
+    "Angka 2020–2022 berasal dari publikasi resmi Dukcapil dan/atau tabel BPS yang menggunakan sumber administrasi kependudukan; bukan satu seri survei yang homogen.",
+    "Angka 2023 berasal dari Tabel 3.1 Kecamatan Koto Tangah Dalam Angka 2024.",
+    "Jangan menganggap nilai sebagai estimasi penduduk pertengahan tahun; perhatikan tanggal dan basis referensi setiap sumber.",
+    "Belum ditemukan tabel kelurahan resmi yang dapat diverifikasi untuk tahun 2024–2026 pada penelusuran ini. Angka kecamatan tidak dipakai sebagai pengganti angka Balai Gadang.",
+    "Data disimpan terpisah dari Supabase; tidak menimpa tabel atau view yang sudah ada."
+  ],
+  "sources": [
+    {
+      "id": "dukcapil-profile-2021",
+      "publisher": "Dinas Kependudukan dan Pencatatan Sipil Kota Padang",
+      "publication": "Profil Perkembangan Kependudukan Kota Padang 2021",
+      "table": "Tabel 13",
+      "page": 36,
+      "reference_period": "31 Desember 2020",
+      "source_data": "Data Konsolidasi Bersih Semester II 2020",
+      "url": "https://disdukcapil.padang.go.id/storage/dokumen/buku-profil/1768363104_BUKU%20PROFIL%20KEPENDUDUKAN%20KOTA%20PADANG%20TH%202021.pdf",
+      "status": "sumber resmi Dukcapil; nilai total dan jenis kelamin tercantum"
+    },
+    {
+      "id": "dukcapil-profile-2022",
+      "publisher": "Dinas Kependudukan dan Pencatatan Sipil Kota Padang",
+      "publication": "Profil Perkembangan Kependudukan Kota Padang 2022",
+      "table": "Jumlah Penduduk Menurut Kecamatan Tahun 2022",
+      "page": 45,
+      "reference_period": "Data Konsolidasi Bersih Semester II 2021",
+      "url": "https://disdukcapil.padang.go.id/storage/dokumen/buku-profil/1768366666_BUKU%20PROFIL%20KEPENDUDUKAN%20KOTA%20PADANG%20TH%202022.pdf",
+      "status": "sumber resmi Dukcapil; data semester II 2021"
+    },
+    {
+      "id": "bps-koto-tangah-2023",
+      "publisher": "Badan Pusat Statistik Kota Padang",
+      "publication": "Kecamatan Koto Tangah Dalam Angka 2023",
+      "table": "Tabel 3.1 dan Profil Kependudukan Kota Padang 2023 Tabel 13 sebagai konfirmasi silang",
+      "page": 28,
+      "reference_period": "2021–2022",
+      "source_data": "Dinas Kependudukan dan Pencatatan Sipil; DKB Semester II 2022 untuk 2022",
+      "url": "https://padangkota.bps.go.id/id/publication/2023/09/26/9530925d96b2c4978030e9f3/kecamatan-koto-tangah-dalam-angka-2023.html",
+      "status": "angka 2022 terkonfirmasi silang pada tabel profil Dukcapil 2023; angka 2021 tidak dipisahkan pada panel seri ini"
+    },
+    {
+      "id": "bps-koto-tangah-2024",
+      "publisher": "Badan Pusat Statistik Kota Padang",
+      "publication": "Kecamatan Koto Tangah Dalam Angka 2024",
+      "table": "Tabel 3.1",
+      "page": 28,
+      "reference_period": "2022–2023",
+      "source_data": "Dinas Kependudukan dan Pencatatan Sipil Kota Padang",
+      "url": "https://padangkota.bps.go.id/id/publication/2024/09/26/2c3f283e436eda26cf2fb307/kecamatan-koto-tangah-dalam-angka-2024.html",
+      "status": "angka 2023 terekstrak langsung dari tabel BPS"
+    }
   ]
 }
