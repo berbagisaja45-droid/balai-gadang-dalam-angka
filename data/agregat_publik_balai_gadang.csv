@@ -1,0 +1,11 @@
+indikator,nilai,satuan,wilayah,sumber,status_publikasi
+total_rumah,14208,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_layak_huni,11123,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_tidak_layak_huni,342,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_1_kk,9439,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_2_kk,923,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_lebih_2_kk,195,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+rumah_kos,153,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+sanitasi_sendiri,9852,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+sanitasi_komunal,95,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
+tanpa_sanitasi,1244,unit,Balai Gadang,SIKASPER DPRKP Padang,agregat_publik
