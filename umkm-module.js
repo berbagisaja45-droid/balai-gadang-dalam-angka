@@ -41,7 +41,7 @@
           body.append(el("span","status",x.kategori||"UMKM"),el("h3","",x.nama_usaha||"Usaha warga"),el("p","",x.deskripsi||x.produk_unggulan||"Informasi produk belum tersedia."),el("p","",x.alamat||x.kelompok_lokasi||"Balai Gadang"));
           if(x.produk_unggulan)body.append(el("p","", "Produk unggulan: "+x.produk_unggulan));
           if(x.whatsapp){const a=el("a","btn","Hubungi melalui WhatsApp");a.href="https://wa.me/"+String(x.whatsapp).replace(/\D/g,"");a.target="_blank";a.rel="noopener noreferrer";body.append(a);}
-          if(Number.isFinite(Number(x.latitude))&&Number.isFinite(Number(x.longitude))){const a=el("a","btn secondary","Lihat lokasi");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.latitude+","+x.longitude);a.target="_blank";a.rel="noopener noreferrer";body.append(a);}
+          if(x.latitude!==null&&x.latitude!==undefined&&x.latitude!==""&&x.longitude!==null&&x.longitude!==undefined&&x.longitude!==""&&Number.isFinite(Number(x.latitude))&&Number.isFinite(Number(x.longitude))){const a=el("a","btn secondary","Lihat lokasi");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.latitude+","+x.longitude);a.target="_blank";a.rel="noopener noreferrer";body.append(a);}
           card.append(body);grid.append(card);
         });
       }
