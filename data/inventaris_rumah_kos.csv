@@ -1,0 +1,7 @@
+kategori,alamat,jumlah_unit,sumber,status_verifikasi,catatan
+rumah_kos,Star Residence,27,"Ikhsan Nur Hidayat, BAB III, Tabel 1.4, hlm. 53","perlu_konfirmasi_ke_kelurahan","Nama lokasi sesuai dokumen"
+rumah_kos,Sungai Bangek,2,"Ikhsan Nur Hidayat, BAB III, Tabel 1.4, hlm. 53","perlu_konfirmasi_ke_kelurahan","Alamat tidak dirinci hingga RT/RW"
+rumah_kos,RT 03/RW VIII,2,"Ikhsan Nur Hidayat, BAB III, Tabel 1.4, hlm. 53","perlu_konfirmasi_ke_kelurahan",""
+rumah_kos,RT 05/RW VIII,1,"Ikhsan Nur Hidayat, BAB III, Tabel 1.4, hlm. 53","perlu_konfirmasi_ke_kelurahan",""
+rumah_hunian_dialihfungsikan,RT 03/RW XII (Sungai Bangek),12,"Ikhsan Nur Hidayat, BAB III, Tabel 1.5, hlm. 53","perlu_konfirmasi_ke_kelurahan","Kategori tabel terpisah; jangan dijumlahkan ke total Tabel 1.4 tanpa klarifikasi"
+rumah_hunian_dialihfungsikan,RT 04/RW VIII (Sungai Bangek),9,"Ikhsan Nur Hidayat, BAB III, Tabel 1.5, hlm. 53","perlu_konfirmasi_ke_kelurahan","Kategori tabel terpisah; jangan dijumlahkan ke total Tabel 1.4 tanpa klarifikasi"
