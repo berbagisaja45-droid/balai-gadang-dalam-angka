@@ -1,0 +1,13 @@
+pemeriksaan,nilai,status,catatan
+jumlah_rekaman_titik,1,terbatas,"Satu halaman detail SIKASPER Balai Gadang dengan ID objek dan koordinat yang berhasil diakses."
+duplikasi_id_objek,0,lulus_sementara,"Tidak ada duplikasi pada satu rekaman; pemeriksaan ulang wajib setiap penambahan."
+duplikasi_koordinat,0,lulus_sementara,"Tidak ada duplikasi koordinat pada satu rekaman; toleransi spasial belum diterapkan."
+konsistensi_rw_rt,1,lulus,"Alamat menyebut RT 04 RW 08; atribut terpisah juga RT 4 dan RW 8."
+kelengkapan_koordinat,1,lulus,"Longitude dan latitude tersedia pada halaman detail."
+kelengkapan_atribut_inti,1,parsial,"Kondisi, kelayakan, jenis fisik, air bersih, listrik, sanitasi, status hunian, jumlah KK tersedia; beberapa atribut lain kosong."
+cakupan_vs_total_rumah,0.007037,belum_memadai,"1 dari 14.208 rumah agregat SIKASPER; bukan estimasi sampel representatif."
+rekonsiliasi_kelayakan,11465,selisih,"11.123 layak + 342 tidak layak = 11.465; selisih 2.743 dari total 14.208. Kategori belum tentu lengkap/eksklusif."
+rekonsiliasi_jumlah_kk,10557,selisih,"9.439 + 923 + 195 = 10.557; selisih 3.651 dari total rumah."
+rekonsiliasi_sanitasi,11191,selisih,"9.852 + 95 + 1.244 = 11.191; selisih 3.017 dari total rumah."
+titik_rumah_publik,0,ditahan,"Titik rumah individual tidak dipublikasikan; dashboard publik hanya menggunakan agregat atau cluster dengan ambang minimum."
+titik_rumah_internal,1,terbatas,"Akses internal saja; jangan memuat identitas responden, NIK, atau nomor KK."
