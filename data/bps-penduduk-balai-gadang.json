@@ -139,7 +139,99 @@
       "source_url": "https://repository.uinib.ac.id/24907/3/Ikhsan%20Nur%20Hidayat%202113030022%20BAB%20III.pdf",
       "verification_status": "lead_unverified_not_in_series",
       "audit_warning": "Tidak dimasukkan ke observations karena belum dicocokkan dengan tabel primer Dukcapil. Angka 18.841 lebih rendah daripada angka 19.984 pada 2023 dalam seri dashboard; perbedaan besar ini perlu rekonsiliasi basis data, tanggal referensi, atau kemungkinan kesalahan transkripsi sebelum dipakai.",
-      "next_action": "Periksa Profil Kependudukan Kota Padang 2024/2025/2026 dan konfirmasi langsung kepada Dukcapil Kota Padang."
+      "next_action": "Periksa Profil Kependudukan Kota Padang 2024/2025/2026 dan konfirmasi langsung kepada Dukcapil Kota Padang.",
+      "rw_distribution": [
+        {
+          "rw": "I",
+          "male": 330,
+          "female": 669,
+          "total": 999
+        },
+        {
+          "rw": "II",
+          "male": 547,
+          "female": 644,
+          "total": 1191
+        },
+        {
+          "rw": "III",
+          "male": 336,
+          "female": 440,
+          "total": 776
+        },
+        {
+          "rw": "IV",
+          "male": 540,
+          "female": 553,
+          "total": 1093
+        },
+        {
+          "rw": "V",
+          "male": 323,
+          "female": 403,
+          "total": 726
+        },
+        {
+          "rw": "VI",
+          "male": 893,
+          "female": 902,
+          "total": 1795
+        },
+        {
+          "rw": "VII",
+          "male": 932,
+          "female": 948,
+          "total": 1880
+        },
+        {
+          "rw": "VIII",
+          "male": 1250,
+          "female": 1132,
+          "total": 2382
+        },
+        {
+          "rw": "IX",
+          "male": 1362,
+          "female": 1448,
+          "total": 2810
+        },
+        {
+          "rw": "X",
+          "male": 561,
+          "female": 623,
+          "total": 1184
+        },
+        {
+          "rw": "XI",
+          "male": 571,
+          "female": 738,
+          "total": 1309
+        },
+        {
+          "rw": "XII",
+          "male": 641,
+          "female": 668,
+          "total": 1309
+        },
+        {
+          "rw": "XIII",
+          "male": 292,
+          "female": 305,
+          "total": 597
+        },
+        {
+          "rw": "XIV",
+          "male": 376,
+          "female": 414,
+          "total": 790
+        }
+      ],
+      "rw_source": "Tabel 1.3, dokumen akademik sekunder; tabel menyebut sumber: Kantor Kelurahan Balai Gadang",
+      "rw_verification_status": "transcribed_from_secondary_document_not_verified_against_original_kelurahan_register",
+      "age_structure": null,
+      "age_structure_status": "belum ditemukan rincian kelompok umur tingkat kelurahan yang dapat diverifikasi; jangan gunakan distribusi umur tingkat kota/kecamatan sebagai pengganti",
+      "household_count_status": "angka 5.209 KK tercantum pada uraian sekunder, tetapi belum ada tabel primer Dukcapil yang berhasil diperiksa",
+      "primary_dukcapil_status": "Belum dapat diverifikasi: halaman katalog resmi menampilkan publikasi 2024-2026, tetapi berkas PDF 2024/2026 tidak berhasil dibuka dalam sesi ini; PDF 2025 mengarah ke Google Drive dan belum diekstrak."
     }
   ]
 }
