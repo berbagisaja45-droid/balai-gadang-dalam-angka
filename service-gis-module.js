@@ -98,7 +98,7 @@
     function bootMap(){
       if(!window.L){status.textContent="Pustaka Leaflet belum tersedia. Peta dasar belum dapat dimuat.";return;}
       if(mapInstance)return;
-      mapInstance=L.map(map).setView([-0.80,100.35],11);
+      mapInstance=L.map(map).setView([-0.80,100.35],11);window.__BG_RW_MAP=mapInstance;
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapInstance);
       const url="https://geoservices.big.go.id/gis/rest/services/PKLP/BatasWilayah/MapServer/1/query";
       const params=new URLSearchParams({where:"WADMKD='Balai Gadang' AND WADMKC='Koto Tangah'",outFields:"NAMOBJ,WADMKD,WADMKC,WADMKK,WADMPR",returnGeometry:"true",outSR:"4326",f:"geojson"});
