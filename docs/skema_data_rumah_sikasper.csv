@@ -1,0 +1,21 @@
+field,tipe,aturan
+source_record_id,string,unik dan wajib
+source_object_id,string,unik dalam cakupan SIKASPER
+source_survey_id,string,unik jika tersedia
+kecamatan,string,wajib
+kelurahan,string,wajib dan harus Balai Gadang
+rw,string,01-14 jika tervalidasi; jangan mengisi dari tebakan
+rt,string,harus cocok dengan alamat dan register resmi
+longitude,decimal,-180 sampai 180; sumber harus tercatat
+latitude,decimal,-90 sampai 90; sumber harus tercatat
+kondisi_fisik,string,kategori persis dari sumber
+kelayakan,string,kategori persis dari sumber
+air_bersih,string,kategori persis dari sumber
+listrik,string,kategori persis dari sumber
+sanitasi,string,kategori persis dari sumber
+jumlah_kk,integer/null,angka atau null jika kosong
+status_verifikasi,enum,terverifikasi_halaman_publik atau verifikasi_lapangan
+level_verifikasi,enum,atribut_dan_koordinat_tercantum atau pemeriksaan_lapangan
+url_sumber,url,wajib
+tanggal_akses,date,wajib
+catatan_privasi,string,jangan menyimpan NIK nomor KK nama responden atau data personal
