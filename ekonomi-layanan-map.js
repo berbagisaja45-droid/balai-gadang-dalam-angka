@@ -12,9 +12,14 @@
     {name:"Rumah Makan Kembar Group",kind:"food",layer:"Ekonomi",address:"Jalan Raya Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Rumah Makan Taman Raya",kind:"food",layer:"Ekonomi",address:"Air Dingin, Kelurahan Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"SD Negeri 04 Baringin",kind:"school",layer:"Layanan",lat:-0.8387367,lon:100.3660100,source:"Kemendikdasmen NPSN 10304492",address:"Jln. Hidayah, Balai Gadang, Padang, Sumatera Barat, Indonesia"},
-    {name:"SMP Perguruan Islam Ar Risalah",kind:"school",layer:"Layanan",address:"59CR+CH5, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"MAS Perguruan Islam Ar Risalah",kind:"school",layer:"Layanan",lat:-0.8280000,lon:100.3919000,source:"Kemendikdasmen NPSN 10263742",address:"Air Dingin, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"SD Negeri 30 Air Dingin",kind:"school",layer:"Layanan",address:"597J+M84, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
-    {name:"SMA Negeri 13 Padang",kind:"school",layer:"Layanan",address:"Tanjung Aur RT 2 RW 4, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"SMP Negeri 16 Padang",kind:"school",layer:"Layanan",lat:-0.8359000,lon:100.3705000,source:"Kemendikdasmen NPSN 10304173",address:"Baringin, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"SD Negeri 21 Sungai Bangek",kind:"school",layer:"Layanan",lat:-0.8259000,lon:100.3598000,source:"Kemendikdasmen NPSN 10304605",address:"Jalan Empat Lima, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"SD Negeri 39 Tanjung Aur",kind:"school",layer:"Layanan",lat:-0.8318000,lon:100.3598000,source:"Kemendikdasmen NPSN 10304652",address:"Jalan Tanjung Aur, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"MAN 3 Kota Padang",kind:"school",layer:"Layanan",lat:-0.8350630,lon:100.3657990,source:"Kemendikdasmen NPSN 10263743",address:"Jalan Raya Balai Gadang, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+
+    {name:"SMAN 13 Padang",kind:"school",layer:"Layanan",lat:-0.8303000,lon:100.3638000,source:"Kemendikdasmen NPSN 10303481",address:"Tanjung Aur, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Puskesmas Air Dingin",kind:"health",layer:"Layanan",address:"597H+2GM, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Puskesmas Pembantu Balai Gadang",kind:"health",layer:"Layanan",address:"5965+XHX, Jalan Empat Lima, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Klinik Permata Ibu",kind:"health",layer:"Layanan",address:"597G+F84, Jalan Raya Air Dingin, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
@@ -59,7 +64,7 @@
     rwRows.forEach(([rw,n])=>population.append(el("p","bg-econ-note","RW "+rw+" — "+n.toLocaleString("id-ID")+" jiwa; "+(n/18841*100).toFixed(2)+"% dari total")));
     section.append(population);
     const colors={market:"#b7791f",laundry:"#805ad5",copy:"#3182ce",food:"#c05621",school:"#2b6cb0",health:"#c53030",worship:"#2f855a"};
-    const status=el("p","bg-econ-note","Menyiapkan pemetaan titik kandidat. Koordinat resmi instansi dipisahkan dari hasil geocoding alamat.");listHost.append(status);
+    const status=el("p","bg-econ-note","Menyiapkan pemetaan fasilitas. Koordinat resmi Kemendikdasmen/SIMAS dipisahkan dari hasil geocoding kandidat.");listHost.append(status);
     let idx=0;
     async function geocode(p){
       if(Number.isFinite(p.lat)&&Number.isFinite(p.lon))return {lat:p.lat,lon:p.lon,label:p.source||"Koordinat resmi sumber instansi"};
