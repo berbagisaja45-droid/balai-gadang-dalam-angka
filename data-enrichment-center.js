@@ -66,6 +66,33 @@
     monografi.append(datasets);
     monografi.append(el("p","di-muted","Peringatan: bagian naratif halaman 49 menyebut sekitar 17.850 jiwa, sedangkan Tabel 1.3 halaman 52 berjumlah 18.841. Portal menggunakan angka tabel secara eksplisit dan mempertahankan catatan perbedaan. Tidak dibuat peta RW/RT karena tabel tidak memuat koordinat atau poligon."));
     section.append(monografi);
+    const analysis=el("div","di-panel");
+    analysis.append(el("h3","","Analisis demografi antar-RW — 2024"));
+    analysis.append(el("p","di-muted","Indikator turunan dihitung dari Tabel 1.3. Pangsa menggunakan total 18.841 jiwa; rasio jenis kelamin adalah jumlah laki-laki per 100 perempuan. Ini analisis komposisi, bukan kepadatan karena luas tiap RW belum tersedia."));
+    const stats=el("div","di-grid");
+    [["52,48%","Proporsi perempuan"],["47,52%","Proporsi laki-laki"],["14,91%","Pangsa penduduk RW IX"],["37,53%","Gabungan pangsa RW IX, VIII, VII"]].forEach(([v,l])=>{
+      const card=el("div","di-panel");card.append(el("h2","",v),el("p","di-muted",l));stats.append(card);
+    });
+    analysis.append(stats);
+    const table=el("table","");
+    table.style.cssText="width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;";
+    const thead=el("thead",""),hr=el("tr","");
+    ["Peringkat","RW","Penduduk","Pangsa","Laki-laki/100 perempuan"].forEach(label=>{
+      const th=el("th","",label);th.style.cssText="text-align:left;padding:8px;border-bottom:1px solid var(--line);";hr.append(th);
+    });
+    thead.append(hr);table.append(thead);
+    const tbody=el("tbody","");
+    const ranking=[["IX",2810,"14,91%","94,06"],["VIII",2382,"12,64%","110,42"],["VII",1880,"9,98%","98,31"],["VI",1795,"9,53%","99,00"],["XI",1309,"6,95%","77,37"],["XII",1309,"6,95%","95,96"],["II",1191,"6,32%","84,94"],["X",1184,"6,28%","90,05"],["IV",1093,"5,80%","97,65"],["I",999,"5,30%","49,33"],["XIV",790,"4,19%","90,82"],["III",776,"4,12%","76,36"],["V",726,"3,85%","80,15"],["XIII",597,"3,17%","95,74"]];
+    ranking.forEach((row,i)=>{
+      const tr=el("tr","");[String(i+1),row[0],row[1].toLocaleString("id-ID"),row[2],row[3]].forEach(value=>{
+        const td=el("td","",value);td.style.cssText="padding:8px;border-bottom:1px solid var(--line);";tr.append(td);
+      });tbody.append(tr);
+    });
+    table.append(tbody);analysis.append(table);
+    const download=el("a","btn secondary","Unduh indikator demografi turunan per RW (CSV)");
+    download.href="data/analisis_demografi_rw_2024.csv";download.target="_blank";download.rel="noopener noreferrer";analysis.append(download);
+    analysis.append(el("p","di-muted","Interpretasi awal: RW IX, VIII, dan VII menampung sekitar 37,53% penduduk berdasarkan tabel. RW VIII satu-satunya RW dengan rasio laki-laki lebih dari 100 per 100 perempuan pada data ini. Perbedaan komposisi tidak menjelaskan penyebab tanpa data umur, migrasi, pekerjaan, dan periode pembanding."));
+    section.append(analysis);
     const grid=el("div","di-grid");
     const groups=[
       {title:"Kebencanaan & kesiapsiagaan",items:[
