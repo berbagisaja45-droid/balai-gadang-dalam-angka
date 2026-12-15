@@ -40,6 +40,17 @@
         ["Katalog dataset DLH Kota Padang","https://satudata.padang.go.id/tr/dataset/?_organization_limit=0&organization=dlh","Katalog DLH memuat indikator persampahan, IKLH, kualitas air, udara, dan lahan; cakupan harus diperiksa per dataset."],
         ["Website resmi DLH Kota Padang","https://dlh.padang.go.id/","Sumber layanan lingkungan, bank sampah, pengujian laboratorium, dan informasi program."]
       ]},
+      {title:"Fasilitas kesehatan, sanitasi & layanan dasar",items:[
+        ["Jumlah klinik kesehatan Kota Padang 2025","https://satudata.padang.go.id/tl/dataset/?_organization_limit=0&page=24","Katalog Satu Data menampilkan dataset jumlah klinik kesehatan 2025; periksa tabel dan unit wilayah."],
+        ["Jumlah puskesmas, pustu dan posyandu 2025","https://satudata.padang.go.id/tl/dataset/?_organization_limit=0&page=24","Dataset fasilitas kesehatan primer 2025; jangan dianggap jumlah Balai Gadang sebelum cakupan tabel dipastikan."],
+        ["Akses sanitasi rumah tangga 2025","https://satudata.padang.go.id/sk/dataset/?page=2&res_format=PDF","Dataset jumlah KK dengan akses fasilitas sanitasi tahun 2025."],
+        ["Pengawasan tempat dan fasilitas umum 2025","https://satudata.padang.go.id/sk/dataset/?page=2&res_format=PDF","Persentase pengawasan TFU menurut kecamatan dan puskesmas; indikator tingkat wilayah sesuai tabel."],
+        ["Kualitas sarana air minum 2025","https://satudata.padang.go.id/sv/dataset/?_tags_limit=0&license_id=notspecified&organization=dinkes&res_format=PDF","Dataset sarana air minum yang memenuhi syarat kualitas; cakupan mengikuti tabel resmi."]
+      ]},
+      {title:"Risiko banjir & data kebencanaan lintas sumber",items:[
+        ["Luas permukiman rawan banjir 2025","https://satudata.padang.go.id/sk/dataset/?page=2&res_format=PDF","Dataset Satu Data mencantumkan luas kawasan permukiman rawan banjir di wilayah sungai kewenangan kabupaten/kota tahun 2025."],
+        ["Portal Data BNPB — kejadian Sumatera Barat","https://data.bnpb.go.id/dataset/?organization=data-integrasi-provinsi-sumbar&q=kejadian","Katalog memuat data kejadian menurut kabupaten/kota dan kecamatan; verifikasi kelurahan dan tahun pada setiap berkas."]
+      ]},
       {title:"Peta dasar & tutupan lahan",items:[
         ["ESA WorldCover","https://esa-worldcover.org/en","Sumber tutupan lahan global. Versi dan tahun citra harus dicatat; hasil klasifikasi bukan survei lapangan."],
         ["BIG — Indeks Peta RBI","https://tanahair.indonesia.go.id/portal-web","Portal geospasial untuk menelusuri referensi peta dasar dan data geospasial."]
