@@ -46,6 +46,26 @@
     bpbd.append(refs);
     bpbd.append(el("p","di-muted","Catatan kualitas: kategori merupakan klasifikasi sebagaimana tertulis pada dokumen sumber. Perbedaan definisi antar-tahun tidak diseragamkan. Data tidak boleh dipakai sebagai hitungan kejadian Balai Gadang tanpa bukti alamat/kelurahan pada rekam kejadian individual."));
     section.append(bpbd);
+    const monografi=el("div","di-panel");
+    monografi.append(el("h3","","Monografi Balai Gadang — data per RW dan RT"));
+    monografi.append(el("p","di-muted","Transkripsi Tabel 1.2 dan Tabel 1.3 dari dokumen BAB III penelitian yang diunggah. Data mencakup 14 RW, 58 RT, dan penduduk per RW tahun 2024. Status tetap perlu konfirmasi ke kantor kelurahan."));
+    const metrics=el("div","di-grid");
+    [["14","RW terdata"],["58","RT tercantum"],["18.841","Penduduk dalam Tabel 1.3"],["5.209","Kepala keluarga (narasi dokumen)"]].forEach(([v,l])=>{
+      const card=el("div","di-panel");card.append(el("h2","",v),el("p","di-muted",l));metrics.append(card);
+    });
+    monografi.append(metrics);
+    const datasets=el("div","actions");
+    [
+      ["Unduh penduduk per RW","data/penduduk_rw_2024.csv"],
+      ["Unduh daftar 58 RT","data/daftar_rt_rw.csv"],
+      ["Unduh inventaris rumah kos","data/inventaris_rumah_kos.csv"],
+      ["Baca catatan metodologi","data/monografi_babai_gadang_README.md"]
+    ].forEach(([label,path])=>{
+      const a=el("a","btn secondary",label);a.href=path;a.target="_blank";a.rel="noopener noreferrer";datasets.append(a);
+    });
+    monografi.append(datasets);
+    monografi.append(el("p","di-muted","Peringatan: bagian naratif halaman 49 menyebut sekitar 17.850 jiwa, sedangkan Tabel 1.3 halaman 52 berjumlah 18.841. Portal menggunakan angka tabel secara eksplisit dan mempertahankan catatan perbedaan. Tidak dibuat peta RW/RT karena tabel tidak memuat koordinat atau poligon."));
+    section.append(monografi);
     const grid=el("div","di-grid");
     const groups=[
       {title:"Kebencanaan & kesiapsiagaan",items:[
