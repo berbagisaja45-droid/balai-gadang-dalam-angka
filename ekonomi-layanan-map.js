@@ -11,6 +11,7 @@
     {name:"Ahsyana Computer",kind:"copy",layer:"Ekonomi",address:"Jalan Al Hidayah RT01 RW12, Balai Gadang, Padang, Sumatera Barat, Indonesia"},
     {name:"Rumah Makan Kembar Group",kind:"food",layer:"Ekonomi",address:"Jalan Raya Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Rumah Makan Taman Raya",kind:"food",layer:"Ekonomi",address:"Air Dingin, Kelurahan Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"SD Negeri 04 Baringin",kind:"school",layer:"Layanan",lat:-0.8387367,lon:100.3660100,source:"Kemendikdasmen NPSN 10304492",address:"Jln. Hidayah, Balai Gadang, Padang, Sumatera Barat, Indonesia"},
     {name:"SMP Perguruan Islam Ar Risalah",kind:"school",layer:"Layanan",address:"59CR+CH5, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"SD Negeri 30 Air Dingin",kind:"school",layer:"Layanan",address:"597J+M84, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"SMA Negeri 13 Padang",kind:"school",layer:"Layanan",address:"Tanjung Aur RT 2 RW 4, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
@@ -27,7 +28,15 @@
     const main=$("main"),nav=$("nav .navin");if(!main||!nav||$("#peta-ekonomi-layanan"))return;
     const section=el("section","");section.id="peta-ekonomi-layanan";
     const head=el("div","section-head"),h=el("div");h.append(el("h2","","Peta Ekonomi dan Layanan Publik Balai Gadang"),el("div","sub","","Inventaris titik berbasis listing publik, pemetaan alamat otomatis, dan alat ukur jarak dari lokasi pilihan pengguna."));head.append(h);section.append(head);
-    const info=el("div","di-panel");info.append(el("p","bg-econ-note","Titik pada peta diperoleh dengan geocoding alamat/Plus Code melalui layanan geocoding publik. Pin hanya muncul jika alamat berhasil dicocokkan. Semua titik merupakan kandidat dari listing publik, bukan hasil survei lapangan atau direktori resmi terverifikasi."));section.append(info);
+    const info=el("div","di-panel");
+    info.append(el("h3","","Integrasi data perumahan SIKASPER"));
+    info.append(el("p","bg-econ-note","Statistik agregat resmi Kelurahan Balai Gadang: 14.208 rumah; 11.123 layak huni; 342 tidak layak huni; 153 rumah kos; 9.439 rumah dengan 1 KK; 923 dengan 2 KK; 195 dengan lebih dari 2 KK; 9.852 sanitasi sendiri; 95 sanitasi komunal; 1.244 tanpa sanitasi. Angka mengikuti halaman SIKASPER yang terindeks dan perlu snapshot tanggal pembaruan. Angka kategori tidak harus menjumlah ke total rumah karena kategori/kelengkapan data dapat berbeda."));
+    const sika=el("div","di-grid");
+    [["14.208","Rumah terdata"],["153","Rumah kos"],["11.123","Layak huni"],["342","Tidak layak huni"],["9.852","Sanitasi sendiri"],["1.244","Tanpa sanitasi"]].forEach(([v,l])=>{const c=el("div","di-panel");c.append(el("h2","",v),el("p","bg-econ-note",l));sika.append(c);});
+    info.append(sika);
+    const sikaLink=el("a","btn secondary","Buka peta dan statistik SIKASPER");sikaLink.href="https://sikasper.padang.go.id/map/5/34";sikaLink.target="_blank";sikaLink.rel="noopener noreferrer";info.append(sikaLink);
+    info.append(el("p","bg-econ-note","SIKASPER menyediakan agregat dan peta rumah. Portal ini belum mengunduh koordinat individual rumah/kos secara terstruktur; karena itu tidak menggambar pin rumah kos yang belum memiliki koordinat sumber."));
+    section.append(info);
     const tools=el("div","bg-econ-tools");
     [["Ekonomi",true],["Layanan",true]].forEach(([label,checked])=>{const l=el("label",""),i=el("input");i.type="checkbox";i.checked=checked;i.dataset.layer=label;l.append(i,document.createTextNode(" "+label));tools.append(l);});
     const mapHost=el("div","bg-econ-map");mapHost.id="bg-econ-map";section.append(tools,mapHost);
@@ -43,10 +52,16 @@
     const map=L.map(mapHost).setView([-0.84,100.39],13);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
     const groups={Ekonomi:L.layerGroup().addTo(map),Layanan:L.layerGroup().addTo(map)},resolved=[];
+    const population=el("div","di-panel");population.append(el("h3","","Indikator kebutuhan layanan per RW"));
+    population.append(el("p","bg-econ-note","Berbasis jumlah penduduk per RW dari dokumen monografi 2024. Karena batas/poligon RW belum tersedia, indikator ini adalah prioritas kebutuhan berbasis jumlah penduduk, bukan hasil overlay spasial atau bukti wilayah tanpa layanan."));
+    const rwRows=[["IX",2810],["VIII",2382],["VII",1880],["VI",1795],["XI",1309],["XII",1309],["II",1191],["X",1184],["IV",1093],["I",999],["XIV",790],["III",776],["V",726],["XIII",597]];
+    rwRows.forEach(([rw,n])=>population.append(el("p","bg-econ-note","RW "+rw+" — "+n.toLocaleString("id-ID")+" jiwa; "+(n/18841*100).toFixed(2)+"% dari total")));
+    section.append(population);
     const colors={market:"#b7791f",laundry:"#805ad5",copy:"#3182ce",food:"#c05621",school:"#2b6cb0",health:"#c53030",worship:"#2f855a"};
     const status=el("p","bg-econ-note","Menyiapkan geocoding 16 alamat. Proses dilakukan bertahap agar layanan geocoding tidak dibebani.");listHost.append(status);
     let idx=0;
     async function geocode(p){
+      if(Number.isFinite(p.lat)&&Number.isFinite(p.lon))return {lat:p.lat,lon:p.lon,label:p.source||"Koordinat resmi sumber instansi"};
       const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(p.address);
       const res=await fetch(url,{headers:{"Accept":"application/json"}});if(!res.ok)throw new Error("Geocoding tidak tersedia");const rows=await res.json();if(!rows.length)return null;return {lat:Number(rows[0].lat),lon:Number(rows[0].lon),label:rows[0].display_name};
     }
@@ -60,8 +75,8 @@
     map.on("click",e=>nearest({lat:e.latlng.lat,lon:e.latlng.lng}));
     tools.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{const g=groups[i.dataset.layer];if(i.checked)g.addTo(map);else map.removeLayer(g);}));
     async function step(){
-      if(idx>=places.length){status.textContent="Selesai: "+resolved.length+" dari "+places.length+" alamat berhasil dicocokkan. Alamat gagal cocok tidak diberi pin.";if(resolved.length){const b=L.latLngBounds(resolved.map(x=>[x.lat,x.lon]));map.fitBounds(b.pad(.12));}return;}
-      const p=places[idx++];try{const g=await geocode(p);if(g&&Number.isFinite(g.lat)&&Number.isFinite(g.lon)){const item={...p,...g};resolved.push(item);const marker=L.circleMarker([g.lat,g.lon],{radius:7,color:colors[p.kind]||"#555",fillOpacity:.85,weight:2});marker.bindPopup("<b>"+p.name.replace(/[&<>"]/g,"")+"</b><br>"+p.layer+" · "+p.kind+"<br>"+p.address.replace(/[&<>"]/g,""));marker.addTo(groups[p.layer]);listHost.append(el("div","", "✓ "+p.name+" — terpetakan (alamat hasil geocoding)"));}else listHost.append(el("div","", "○ "+p.name+" — belum ditemukan; tidak diberi pin"));}catch(e){listHost.append(el("div","", "○ "+p.name+" — geocoding gagal; tidak diberi pin"));}
+      if(idx>=places.length){status.textContent="Selesai: "+resolved.length+" dari "+places.length+" titik memiliki koordinat; satu titik berasal dari koordinat resmi Kemendikdasmen, lainnya hasil geocoding kandidat dan tetap perlu verifikasi.";if(resolved.length){const b=L.latLngBounds(resolved.map(x=>[x.lat,x.lon]));map.fitBounds(b.pad(.12));}return;}
+      const p=places[idx++];try{const g=await geocode(p);if(g&&Number.isFinite(g.lat)&&Number.isFinite(g.lon)){const item={...p,...g};resolved.push(item);const marker=L.circleMarker([g.lat,g.lon],{radius:7,color:colors[p.kind]||"#555",fillOpacity:.85,weight:2});marker.bindPopup("<b>"+p.name.replace(/[&<>"]/g,"")+"</b><br>"+p.layer+" · "+p.kind+"<br>"+p.address.replace(/[&<>"]/g,"")+"<br>"+(p.source||"Listing publik; perlu verifikasi"));marker.addTo(groups[p.layer]);listHost.append(el("div","", "✓ "+p.name+" — terpetakan (alamat hasil geocoding)"));}else listHost.append(el("div","", "○ "+p.name+" — belum ditemukan; tidak diberi pin"));}catch(e){listHost.append(el("div","", "○ "+p.name+" — geocoding gagal; tidak diberi pin"));}
       status.textContent="Geocoding "+idx+"/"+places.length+" alamat…";
       setTimeout(step,1100);
     }
