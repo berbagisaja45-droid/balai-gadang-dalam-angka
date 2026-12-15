@@ -1,0 +1,5 @@
+indikator,nilai,satuan,periode,cakupan,sumber,status,caveat
+rumah_terdata,14208,unit rumah,terakhir diperbarui menurut portal saat diakses,Kelurahan Balai Gadang,https://sikasper.padang.go.id/map/5/34,portal pemerintah; perlu catat tanggal ekstraksi dan metadata,angka portal
+rumah_kos,153,unit rumah kos,terakhir diperbarui menurut portal saat diakses,Kelurahan Balai Gadang,https://sikasper.padang.go.id/map/fungsi/5/34/Jasa%20Kos-Kosan,portal pemerintah; perlu catat tanggal ekstraksi dan metadata,angka portal
+pelaku_usaha_mulai_sebelum_kampus,31,pelaku usaha,2010-2015,Kelurahan Balai Gadang,https://kronologi.ppj.unp.ac.id/index.php/jk/article/download/741/427,observasi kelurahan dikutip artikel 2023,angka historis; bukan direktori aktif
+pelaku_usaha_mulai_setelah_kampus,110,pelaku usaha,2015-2023,Kelurahan Balai Gadang,https://kronologi.ppj.unp.ac.id/index.php/jk/article/download/741/427,observasi kelurahan dikutip artikel 2023,angka historis; bukan direktori aktif
