@@ -93,6 +93,32 @@
     download.href="data/analisis_demografi_rw_2024.csv";download.target="_blank";download.rel="noopener noreferrer";analysis.append(download);
     analysis.append(el("p","di-muted","Interpretasi awal: RW IX, VIII, dan VII menampung sekitar 37,53% penduduk berdasarkan tabel. RW VIII satu-satunya RW dengan rasio laki-laki lebih dari 100 per 100 perempuan pada data ini. Perbedaan komposisi tidak menjelaskan penyebab tanpa data umur, migrasi, pekerjaan, dan periode pembanding."));
     section.append(analysis);
+    const economyPanel=el("div","di-panel");
+    economyPanel.append(el("h3","","Ekonomi Lokal & Ekosistem Kampus III"));
+    economyPanel.append(el("p","di-muted","Data awal rumah kos, perkembangan usaha, dan direktori kandidat usaha sekitar Balai Gadang. Angka historis dan angka portal dipisahkan dari daftar usaha aktif."));
+    const ecoStats=el("div","di-grid");
+    [["14.208","Rumah terdata pada SIKASPER"],["153","Rumah kos menurut SIKASPER"],["31","Pelaku usaha mulai 2010–2015 (historis)"],["110","Pelaku usaha mulai 2015–2023 (historis)"]].forEach(([v,l])=>{
+      const card=el("div","di-panel");card.append(el("h2","",v),el("p","di-muted",l));ecoStats.append(card);
+    });
+    economyPanel.append(ecoStats);
+    const econLinks=el("div","actions");
+    [
+      ["CSV indikator ekonomi lokal","data/indikator_ekonomi_lokal.csv"],
+      ["CSV kandidat usaha lokal","data/kandidat_usaha_lokal.csv"]
+    ].forEach(([label,path])=>{const a=el("a","btn secondary",label);a.href=path;a.target="_blank";a.rel="noopener noreferrer";econLinks.append(a);});
+    [["Peta rumah dan kos SIKASPER","https://sikasper.padang.go.id/map/fungsi/5/34/Jasa%20Kos-Kosan"],["Kajian dampak ekonomi Kampus III (2023)","https://kronologi.ppj.unp.ac.id/index.php/jk/article/download/741/427"]].forEach(([label,url])=>{const a=el("a","btn secondary",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";econLinks.append(a);});
+    economyPanel.append(econLinks);
+    economyPanel.append(el("p","di-muted","Perhatian: 153 rumah kos dari SIKASPER berbeda dari angka penelitian BAB III (32 unit pada Tabel 1.4). Perbedaan definisi, waktu, dan cakupan belum terjelaskan. Keduanya ditampilkan sebagai sumber terpisah, tidak dijumlahkan."));
+    section.append(economyPanel);
+    const servicePanel=el("div","di-panel");
+    servicePanel.append(el("h3","","Layanan Publik & Fasilitas Komunitas"));
+    servicePanel.append(el("p","di-muted","Inventaris awal fasilitas pendidikan, kesehatan, rumah ibadah, dan layanan komunitas. Listing peta adalah kandidat yang perlu diperiksa terhadap data instansi dan verifikasi lapangan."));
+    const serviceLinks=el("div","actions");
+    const serviceCsv=el("a","btn secondary","Unduh kandidat fasilitas publik (CSV)");serviceCsv.href="data/kandidat_fasilitas_publik.csv";serviceCsv.target="_blank";serviceCsv.rel="noopener noreferrer";serviceLinks.append(serviceCsv);
+    [["Data sekolah resmi — Sekolah Kita","https://sekolah.data.kemendikdasmen.go.id/"],["Artikel dokumentasi Posyandu ILP RW 07 (2025)","https://rumahjurnal.or.id/index.php/JUDISTIRA/article/view/1431"]].forEach(([label,url])=>{const a=el("a","btn secondary",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";serviceLinks.append(a);});
+    servicePanel.append(serviceLinks);
+    servicePanel.append(el("p","di-muted","Bukti layanan spesifik yang sudah ditemukan: kegiatan Posyandu ILP di RW 07 pada 3 Februari 2025. Artikel tersebut mendokumentasikan kegiatan dan peserta; tidak membuktikan jumlah posyandu permanen atau total fasilitas kesehatan kelurahan."));
+    section.append(servicePanel);
     const grid=el("div","di-grid");
     const groups=[
       {title:"Kebencanaan & kesiapsiagaan",items:[
