@@ -18,6 +18,7 @@
     {name:"Puskesmas Air Dingin",kind:"health",layer:"Layanan",address:"597H+2GM, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Puskesmas Pembantu Balai Gadang",kind:"health",layer:"Layanan",address:"5965+XHX, Jalan Empat Lima, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Klinik Permata Ibu",kind:"health",layer:"Layanan",address:"597G+F84, Jalan Raya Air Dingin, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
+    {name:"Masjid Raya Nagari Koto Tangah",kind:"worship",layer:"Layanan",lat:-0.839927,lon:100.364768,source:"SIMAS Kemenag RI · ID 01.4.03.13.11.000010",address:"Jl. Hidayah Baringin, Kel. Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Masjid Raya Kanagarian Koto Tangah",kind:"worship",layer:"Layanan",address:"5957+WW5, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"},
     {name:"Masjid Nurul Yaqin Air Dingin",kind:"worship",layer:"Layanan",address:"597G+H5V, Balai Gadang, Koto Tangah, Padang, Sumatera Barat, Indonesia"}
   ];
@@ -58,7 +59,7 @@
     rwRows.forEach(([rw,n])=>population.append(el("p","bg-econ-note","RW "+rw+" — "+n.toLocaleString("id-ID")+" jiwa; "+(n/18841*100).toFixed(2)+"% dari total")));
     section.append(population);
     const colors={market:"#b7791f",laundry:"#805ad5",copy:"#3182ce",food:"#c05621",school:"#2b6cb0",health:"#c53030",worship:"#2f855a"};
-    const status=el("p","bg-econ-note","Menyiapkan geocoding 16 alamat. Proses dilakukan bertahap agar layanan geocoding tidak dibebani.");listHost.append(status);
+    const status=el("p","bg-econ-note","Menyiapkan pemetaan titik kandidat. Koordinat resmi instansi dipisahkan dari hasil geocoding alamat.");listHost.append(status);
     let idx=0;
     async function geocode(p){
       if(Number.isFinite(p.lat)&&Number.isFinite(p.lon))return {lat:p.lat,lon:p.lon,label:p.source||"Koordinat resmi sumber instansi"};
@@ -75,7 +76,7 @@
     map.on("click",e=>nearest({lat:e.latlng.lat,lon:e.latlng.lng}));
     tools.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{const g=groups[i.dataset.layer];if(i.checked)g.addTo(map);else map.removeLayer(g);}));
     async function step(){
-      if(idx>=places.length){status.textContent="Selesai: "+resolved.length+" dari "+places.length+" titik memiliki koordinat; satu titik berasal dari koordinat resmi Kemendikdasmen, lainnya hasil geocoding kandidat dan tetap perlu verifikasi.";if(resolved.length){const b=L.latLngBounds(resolved.map(x=>[x.lat,x.lon]));map.fitBounds(b.pad(.12));}return;}
+      if(idx>=places.length){status.textContent="Selesai: "+resolved.length+" dari "+places.length+" titik memiliki koordinat; titik bersumber dari profil resmi Kemendikdasmen/SIMAS dibedakan dari geocoding listing kandidat yang tetap perlu verifikasi.";if(resolved.length){const b=L.latLngBounds(resolved.map(x=>[x.lat,x.lon]));map.fitBounds(b.pad(.12));}return;}
       const p=places[idx++];try{const g=await geocode(p);if(g&&Number.isFinite(g.lat)&&Number.isFinite(g.lon)){const item={...p,...g};resolved.push(item);const marker=L.circleMarker([g.lat,g.lon],{radius:7,color:colors[p.kind]||"#555",fillOpacity:.85,weight:2});marker.bindPopup("<b>"+p.name.replace(/[&<>"]/g,"")+"</b><br>"+p.layer+" · "+p.kind+"<br>"+p.address.replace(/[&<>"]/g,"")+"<br>"+(p.source||"Listing publik; perlu verifikasi"));marker.addTo(groups[p.layer]);listHost.append(el("div","", "✓ "+p.name+" — terpetakan (alamat hasil geocoding)"));}else listHost.append(el("div","", "○ "+p.name+" — belum ditemukan; tidak diberi pin"));}catch(e){listHost.append(el("div","", "○ "+p.name+" — geocoding gagal; tidak diberi pin"));}
       status.textContent="Geocoding "+idx+"/"+places.length+" alamat…";
       setTimeout(step,1100);
