@@ -28,6 +28,24 @@
     const intro=el("div","di-panel");
     intro.append(el("h3","","Prinsip pengayaan data"),el("p","di-muted","Setiap data harus menyimpan nama indikator, nilai atau berkas sumber, tahun/periode, cakupan geografis, instansi penerbit, URL sumber, tanggal akses, metode ekstraksi, dan status verifikasi. Data tanpa rincian Balai Gadang hanya menjadi konteks Kota Padang/Kecamatan Koto Tangah."));
     section.append(intro);
+    const bpbd=el("div","di-panel");
+    bpbd.append(el("h3","","Dataset Kejadian BPBD Kota Padang — 2021–2022"));
+    bpbd.append(el("p","di-muted","Hasil ekstraksi langsung dari dua rekapitulasi resmi BPBD Kota Padang. Cakupan seluruh Kota Padang; bukan data khusus Kelurahan Balai Gadang. Angka bulanan dan jenis kejadian tersedia pada berkas CSV."));
+    const summary=el("div","di-grid");
+    [["2021","452","360 pohon tumbang"],["2022","485","400 pohon tumbang"]].forEach(([year,total,detail])=>{
+      const card=el("div","di-panel");card.append(el("div","sub","TAHUN "+year),el("h2","",total+" kejadian"),el("p","di-muted",detail));summary.append(card);
+    });
+    bpbd.append(summary);
+    const dataLink=el("a","btn secondary","Unduh CSV hasil ekstraksi 2021–2022");
+    dataLink.href="https://raw.githubusercontent.com/berbagisaja45-droid/balai-gadang-dalam-angka/main/data/bpbd_kota_padang_2021_2022.csv";
+    dataLink.target="_blank";dataLink.rel="noopener noreferrer";bpbd.append(dataLink);
+    const refs=el("div","actions");
+    [["Rekap resmi BPBD 2021","https://bpbd.padang.go.id/assets/files/ea6b70dbd1c8d5f1a9b59b2bb2ea754b.pdf"],["Rekap resmi BPBD 2022","https://bpbd.padang.go.id/assets/files/4d95f32cbb6c519da5d0c5d0be7450cf.pdf"]].forEach(([label,url])=>{
+      const a=el("a","btn secondary",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";refs.append(a);
+    });
+    bpbd.append(refs);
+    bpbd.append(el("p","di-muted","Catatan kualitas: kategori merupakan klasifikasi sebagaimana tertulis pada dokumen sumber. Perbedaan definisi antar-tahun tidak diseragamkan. Data tidak boleh dipakai sebagai hitungan kejadian Balai Gadang tanpa bukti alamat/kelurahan pada rekam kejadian individual."));
+    section.append(bpbd);
     const grid=el("div","di-grid");
     const groups=[
       {title:"Kebencanaan & kesiapsiagaan",items:[
