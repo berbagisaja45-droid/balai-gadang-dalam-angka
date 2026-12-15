@@ -1,0 +1,74 @@
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const el = (tag, cls, text) => {
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!==undefined) n.textContent=text;
+    return n;
+  };
+  function addLink(parent,label,url,note){
+    const card=el("article","di-panel");
+    const a=el("a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+    a.style.cssText="font-weight:800;color:var(--green,#176b50);";
+    card.append(a);
+    if(note)card.append(el("p","di-muted",note));
+    parent.append(card);
+  }
+  function boot(){
+    const main=$("main"),nav=$("nav .navin");
+    if(!main||!nav||$("section#pengayaan-data"))return;
+    const link=el("a","","Data Pengayaan");link.href="#pengayaan-data";
+    const anchor=nav.querySelector('a[href="#bencana"]')||nav.querySelector('a[href="#gis-rw"]');
+    if(anchor)anchor.after(link);else nav.append(link);
+    const section=el("section","");section.id="pengayaan-data";
+    const head=el("div","section-head"),wrap=el("div");
+    wrap.append(el("h2","","Pusat Data Pengayaan Balai Gadang"),el("div","sub","Katalog sumber resmi, cakupan data, dan antrean integrasi. Dataset tingkat Kota Padang tidak ditampilkan seolah-olah merupakan data tingkat kelurahan."));
+    head.append(wrap);section.append(head);
+    const intro=el("div","di-panel");
+    intro.append(el("h3","","Prinsip pengayaan data"),el("p","di-muted","Setiap data harus menyimpan nama indikator, nilai atau berkas sumber, tahun/periode, cakupan geografis, instansi penerbit, URL sumber, tanggal akses, metode ekstraksi, dan status verifikasi. Data tanpa rincian Balai Gadang hanya menjadi konteks Kota Padang/Kecamatan Koto Tangah."));
+    section.append(intro);
+    const grid=el("div","di-grid");
+    const groups=[
+      {title:"Kebencanaan & kesiapsiagaan",items:[
+        ["Arsip kejadian BPBD 2021","https://bpbd.padang.go.id/publikasidata/kategori/Bencana","BPBD Kota Padang menampilkan arsip rekap kejadian tahun 2021."],
+        ["Arsip kejadian BPBD 2022","https://bpbd.padang.go.id/publikasidata/kategori/Bencana","BPBD Kota Padang menampilkan arsip rekap kejadian tahun 2022."],
+        ["Jenis kejadian bencana — Satu Data","https://satudata.padang.go.id/tr/dataset/jenis-kejadian-bencana-di-kota-padang","Dataset pemerintah kota; periksa unduhan dan metadata sebelum agregasi."],
+        ["Dokumentasi kejadian Balai Gadang, Maret 2025","https://padang.go.id/berita/sapu-bersih-hambatan-bpbd-kota-padang-sigap-atasi-pohon-tumbang-di-jalan-bypass","Berita resmi menyebut pohon tumbang di Jalan Raya By Pass Km 19, Kelurahan Balai Gadang. Catat sebagai satu laporan kejadian terdokumentasi, bukan statistik lengkap."]
+      ]},
+      {title:"Lingkungan & persampahan",items:[
+        ["Katalog dataset DLH Kota Padang","https://satudata.padang.go.id/tr/dataset/?_organization_limit=0&organization=dlh","Katalog DLH memuat indikator persampahan, IKLH, kualitas air, udara, dan lahan; cakupan harus diperiksa per dataset."],
+        ["Website resmi DLH Kota Padang","https://dlh.padang.go.id/","Sumber layanan lingkungan, bank sampah, pengujian laboratorium, dan informasi program."]
+      ]},
+      {title:"Peta dasar & tutupan lahan",items:[
+        ["ESA WorldCover","https://esa-worldcover.org/en","Sumber tutupan lahan global. Versi dan tahun citra harus dicatat; hasil klasifikasi bukan survei lapangan."],
+        ["BIG — Indeks Peta RBI","https://tanahair.indonesia.go.id/portal-web","Portal geospasial untuk menelusuri referensi peta dasar dan data geospasial."]
+      ]}
+    ];
+    groups.forEach(group=>{
+      const col=el("div","di-panel");col.append(el("h3","",group.title));
+      group.items.forEach(item=>addLink(col,item[0],item[1],item[2]));
+      grid.append(col);
+    });
+    section.append(grid);
+    const known=el("div","di-panel");
+    known.append(el("h3","","Catatan kejadian lokal yang sudah memiliki rujukan"),el("p","","17 Maret 2025 — Pemerintah Kota Padang mendokumentasikan pohon tumbang di Jalan Raya By Pass Km 19, Tanjung Aur, Kelurahan Balai Gadang. Informasi ini dapat masuk sebagai rekam kejadian dengan atribut sumber berita, tanggal publikasi, lokasi tekstual, jenis kejadian, dan status koordinat belum diverifikasi."));
+    const source=el("a","","Buka berita resmi Pemerintah Kota Padang");source.href="https://padang.go.id/berita/sapu-bersih-hambatan-bpbd-kota-padang-sigap-atasi-pohon-tumbang-di-jalan-bypass";source.target="_blank";source.rel="noopener noreferrer";known.append(source);
+    section.append(known);
+    const backlog=el("div","di-panel");backlog.append(el("h3","","Antrean integrasi data tingkat kelurahan"),el("ul","",""));
+    const ul=backlog.querySelector("ul");
+    [
+      "BPBD: ekstrak tabel rekap kejadian 2021–2022, identifikasi kolom lokasi dan koordinat; saring Balai Gadang/Koto Tangah hanya bila tercantum.",
+      "Fasilitas: inventaris sekolah, PAUD, posyandu, puskesmas/klinik, rumah ibadah, kantor layanan, titik evakuasi; setiap titik perlu sumber dan pemeriksaan lapangan.",
+      "Lingkungan: inventaris bank sampah, TPS, titik rawan sampah, sungai/drainase, ruang terbuka hijau, vegetasi dan tutupan lahan.",
+      "UMKM dan wisata: tampilkan hanya profil yang telah diverifikasi serta menyetujui publikasi informasi/lokasi.",
+      "Jangan mengubah indikator tingkat kota menjadi nilai kelurahan melalui pembagian proporsional atau perkiraan."
+    ].forEach(t=>ul.append(el("li","",t)));
+    section.append(backlog);
+    const note=el("p","di-muted","Status katalog: sumber telah ditemukan, tetapi berkas mentah, metadata rinci, dan ekstraksi per Kelurahan Balai Gadang masih harus diverifikasi. Tidak ada angka agregat yang dibuat otomatis.");
+    section.append(note);
+    const demografi=$("section#demografi");
+    if(demografi)demografi.before(section);else main.append(section);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
